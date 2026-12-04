@@ -1,47 +1,30 @@
-import { services } from "@/lib/data/services";
-import { Card } from "@/components/ui/Card";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Check } from "lucide-react";
+import { Card } from "@/components/ui/Card";
+import { getContent } from "@/lib/content";
+import type { Locale } from "@/lib/locale";
 
-export function Services() {
+export function Services({ locale }: { locale: Locale }) {
+  const content = getContent(locale);
+
   return (
-    <section
-      id="services"
-      className="section-block section-alt"
-      aria-labelledby="services-heading"
-    >
+    <section id="services" className="section-block bg-canvas">
       <div className="section-shell">
         <SectionHeader
-          id="services-heading"
-          eyebrow="Services"
-          title="How I can help"
-          description="Structured services to transform operational needs into reliable, automated IT solutions."
+          eyebrow={content.services.eyebrow}
+          title={content.services.title}
+          description={content.services.description}
         />
-        <div className="grid gap-section-gap sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, index) => (
-            <Card
-              key={service.title}
-              stack
-              className={index === 4 ? "sm:col-span-2 lg:col-span-1" : undefined}
-            >
-              <h3 className="text-heading-lg font-semibold text-text-primary">
-                {service.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+        <div className="grid gap-5 md:grid-cols-2">
+          {content.services.items.map((service, index) => (
+            <Card key={service.title} as="article">
+              <p className="font-serif text-sm text-gold">0{index + 1}</p>
+              <h3 className="mt-2 font-serif text-xl text-navy">{service.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
                 {service.description}
               </p>
-              <ul className="mt-4 space-y-2.5" role="list">
-                {service.bullets.map((bullet) => (
-                  <li
-                    key={bullet}
-                    className="flex items-start gap-2.5 text-sm text-text-secondary"
-                  >
-                    <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-secondary"
-                      aria-hidden="true"
-                    />
-                    {bullet}
-                  </li>
+              <ul className="mt-4 space-y-1.5 text-sm text-navy">
+                {service.capabilities.map((item) => (
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
             </Card>
