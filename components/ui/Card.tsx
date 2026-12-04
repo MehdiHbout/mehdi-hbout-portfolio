@@ -4,26 +4,24 @@ interface CardProps {
   children: React.ReactNode;
   className?: string;
   hover?: boolean;
-  stack?: boolean;
+  as?: "div" | "article";
 }
 
 export function Card({
   children,
   className,
   hover = true,
-  stack = false,
+  as: Tag = "div",
 }: CardProps) {
   return (
-    <div
+    <Tag
       className={cn(
-        "rounded-xl border border-border bg-card p-card-padding shadow-card",
-        stack && "flex h-full flex-col",
-        hover &&
-          "transition-all duration-200 hover:border-primary/25 hover:shadow-card-hover",
+        "rounded-sm border border-line bg-paper p-6 shadow-quiet sm:p-7",
+        hover && "transition-shadow duration-200 hover:shadow-lifted",
         className
       )}
     >
       {children}
-    </div>
+    </Tag>
   );
 }

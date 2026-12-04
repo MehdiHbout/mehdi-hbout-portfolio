@@ -1,58 +1,58 @@
 import { Button } from "@/components/ui/Button";
-import { WorkflowVisual } from "@/components/ui/WorkflowVisual";
-import { contactMailto } from "@/lib/data/navigation";
+import Image from "next/image";
+import { pathForLocale, type Locale } from "@/lib/locale";
+import { site } from "@/lib/site";
+import { getContent } from "@/lib/content";
 
-export function Hero() {
+export function Hero({ locale }: { locale: Locale }) {
+  const content = getContent(locale);
+  const home = pathForLocale(locale);
+
   return (
-    <section
-      id="home"
-      className="section-block relative overflow-hidden pb-16 pt-12 sm:pb-24 sm:pt-16"
-      aria-labelledby="hero-heading"
-    >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(56,189,248,0.1)_0%,_transparent_55%)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-
-      <div className="section-shell relative min-w-0 max-w-full">
-        <div className="grid min-w-0 max-w-full items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div className="order-1 min-w-0 max-w-full lg:order-none">
-            <span className="section-eyebrow">
-              IT Tech Lead & Automation Consultant
-            </span>
-            <h1
-              id="hero-heading"
-              className="mt-3 break-words text-balance text-2xl font-bold leading-tight tracking-tight text-text-primary sm:text-3xl lg:text-display-lg"
+    <section id="home" className="bg-navy text-white">
+      <div className="section-shell grid min-w-0 items-center gap-10 py-12 lg:grid-cols-12 lg:py-20">
+        <div className="min-w-0 max-w-full lg:col-span-7">
+          <p className="eyebrow text-gold">{content.hero.kicker}</p>
+          <h1 className="mt-2 break-words font-serif text-4xl font-medium tracking-tight sm:text-5xl lg:text-6xl">
+            {content.hero.name}
+          </h1>
+          <p className="mt-4 max-w-2xl text-base text-white/80 sm:text-lg">
+            {content.hero.subtitle}
+          </p>
+          <p className="mt-4 max-w-2xl text-sm font-medium text-gold-soft">
+            {content.hero.credential}
+          </p>
+          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
+            {content.hero.intro}
+          </p>
+          <div className="mt-8 flex min-w-0 max-w-full flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Button
+              href={`${home}#achievements`}
+              variant="inverse"
+              className="w-full sm:w-auto"
             >
-              I help businesses automate complex workflows with BPMN, Python, REST
-              APIs and AI-powered integrations.
-            </h1>
-
-            <div className="order-3 mt-6 min-w-0 max-w-full lg:hidden">
-              <WorkflowVisual compact />
-            </div>
-
-            <p className="mt-5 max-w-prose text-lg text-text-secondary leading-relaxed">
-              With 6+ years of experience across financial systems and telecom
-              environments, I bridge business needs and technical delivery to build
-              reliable automation solutions.
-            </p>
-            <p className="mt-4 max-w-prose text-text-secondary leading-relaxed">
-              My work combines business analysis, technical architecture and
-              hands-on implementation — from BPMN workflow design to API
-              integration, data automation and production support.
-            </p>
-
-            <div className="mt-8 flex min-w-0 max-w-full flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button href="#case-studies" variant="primary" size="lg" className="w-full max-w-full sm:w-auto">
-                View Case Studies
-              </Button>
-              <Button href={contactMailto} variant="outline" size="lg" className="w-full max-w-full sm:w-auto">
-                Contact Me
-              </Button>
-            </div>
+              {content.hero.ctas.projects}
+            </Button>
+            <Button
+              href={site.cv[locale]}
+              variant="secondary"
+              className="w-full border-white/30 text-white hover:border-white hover:bg-white/10 sm:w-auto"
+            >
+              {content.hero.ctas.cv}
+            </Button>
           </div>
-
-          <div className="order-2 hidden lg:block">
-            <WorkflowVisual />
+        </div>
+        <div className="mx-auto w-full max-w-xs min-w-0 lg:col-span-5 lg:max-w-sm">
+          <div className="rounded-sm border border-gold/40 bg-navy-mid p-2 sm:p-3">
+            <Image
+              src="/profile.jpg"
+              alt={locale === "fr" ? "Portrait professionnel" : "Professional portrait"}
+              width={800}
+              height={800}
+              sizes="(max-width: 1023px) 320px, 384px"
+              priority
+              className="h-auto w-full rounded-sm object-cover"
+            />
           </div>
         </div>
       </div>

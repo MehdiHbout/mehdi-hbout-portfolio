@@ -1,24 +1,23 @@
-import type { ButtonHTMLAttributes, AnchorHTMLAttributes } from "react";
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
-type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
+type ButtonVariant = "primary" | "secondary" | "ghost" | "inverse";
 type ButtonSize = "sm" | "md" | "lg";
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary font-semibold text-background shadow-glow-sm hover:bg-sky-300 border border-primary/30 active:bg-sky-400",
+    "bg-navy text-white hover:bg-navy-mid border border-navy",
   secondary:
-    "bg-secondary font-semibold text-background hover:bg-green-400 border border-secondary/30 active:bg-green-500",
-  outline:
-    "border border-border bg-transparent text-text-primary hover:border-primary/40 hover:bg-primary/5 active:bg-primary/10",
-  ghost:
-    "text-text-secondary hover:text-text-primary hover:bg-white/5 active:bg-white/10",
+    "bg-transparent text-navy border border-navy/25 hover:border-navy hover:bg-navy/5",
+  ghost: "bg-transparent text-ink-muted hover:text-navy",
+  inverse:
+    "bg-white text-navy hover:bg-canvas border border-white",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
   sm: "min-h-9 px-3.5 py-2 text-sm",
   md: "min-h-11 px-5 py-2.5 text-sm",
-  lg: "min-h-12 px-6 py-3 text-base",
+  lg: "min-h-12 px-6 py-3 text-sm sm:text-base",
 };
 
 type BaseProps = {
@@ -36,9 +35,6 @@ type ButtonAsLink = BaseProps &
 
 type ButtonProps = ButtonAsButton | ButtonAsLink;
 
-const focusStyles =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-
 export function Button({
   variant = "primary",
   size = "md",
@@ -47,8 +43,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const classes = cn(
-    "box-border inline-flex max-w-full items-center justify-center gap-2 rounded-lg font-medium transition-colors duration-200",
-    focusStyles,
+    "box-border inline-flex max-w-full items-center justify-center gap-2 rounded-sm font-medium tracking-wide transition-colors duration-200 focus-ring",
     variantStyles[variant],
     sizeStyles[size],
     className

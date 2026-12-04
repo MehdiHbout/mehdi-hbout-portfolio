@@ -20,20 +20,26 @@ export function SectionHeader({
   return (
     <header
       className={cn(
-        "mb-section-gap max-w-prose-wide",
+        "mb-10 max-w-3xl sm:mb-12",
         align === "center" && "mx-auto text-center",
         className
       )}
     >
-      <span className="section-eyebrow">{eyebrow}</span>
+      <span className="eyebrow">{eyebrow}</span>
       <h2
         id={id}
-        className="text-display-md font-semibold tracking-tight text-text-primary sm:text-3xl"
+        className="font-serif text-3xl font-medium tracking-tight text-navy sm:text-4xl"
       >
         {title}
       </h2>
+      <div
+        className={cn("gold-rule mt-4", align === "center" && "mx-auto")}
+        aria-hidden="true"
+      />
       {description && (
-        <p className="mt-3 text-text-secondary leading-relaxed">{description}</p>
+        <p className="mt-5 text-base leading-relaxed text-ink-muted">
+          {description}
+        </p>
       )}
     </header>
   );

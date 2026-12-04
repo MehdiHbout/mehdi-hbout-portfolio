@@ -1,51 +1,46 @@
-import { experience } from "@/lib/data/experience";
-import { Card } from "@/components/ui/Card";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Briefcase } from "lucide-react";
+import { getContent } from "@/lib/content";
+import type { Locale } from "@/lib/locale";
 
-export function Experience() {
+export function Experience({ locale }: { locale: Locale }) {
+  const content = getContent(locale);
+
   return (
-    <section
-      id="experience"
-      className="section-block"
-      aria-labelledby="experience-heading"
-    >
+    <section id="experience" className="section-block bg-canvas">
       <div className="section-shell">
         <SectionHeader
-          id="experience-heading"
-          eyebrow="Experience"
-          title="Professional background"
-          description="Delivering automation and IT solutions across financial and telecom sectors."
+          eyebrow={content.experience.eyebrow}
+          title={content.experience.title}
+          description={content.experience.description}
         />
-        <div className="space-y-section-gap">
-          {experience.map((item) => (
-            <Card key={item.company}>
-              <div className="flex gap-4">
-                <div className="icon-box">
-                  <Briefcase
-                    className="h-5 w-5 text-primary"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="font-mono text-xs text-primary">{item.period}</p>
-                  <h3 className="mt-1 text-heading-lg font-semibold text-text-primary">
-                    {item.company}
-                  </h3>
-                  <p className="text-sm font-medium text-text-secondary">
-                    {item.role}
-                  </p>
-                  <p className="mt-3 font-mono text-xs text-secondary">
-                    {item.highlights}
-                  </p>
-                  <p className="mt-3 max-w-prose-wide text-sm leading-relaxed text-text-secondary">
-                    {item.description}
-                  </p>
+        <ol className="space-y-12">
+          {content.experience.entries.map((entry) => (
+            <li key={entry.company} className="min-w-0">
+              <div className="border-l-2 border-gold pl-5 sm:pl-7">
+                <h3 className="font-serif text-2xl text-navy">{entry.company}</h3>
+                <p className="mt-1 text-sm text-ink-muted">{entry.period}</p>
+                <div className="mt-6 space-y-8">
+                  {entry.roles.map((role) => (
+                    <article key={`${role.title}-${role.period}`}>
+                      <h4 className="text-lg font-medium text-navy">{role.title}</h4>
+                      <p className="mt-1 text-sm text-gold">{role.period}</p>
+                      <ul className="mt-4 space-y-2">
+                        {role.responsibilities.map((item) => (
+                          <li
+                            key={item}
+                            className="text-sm leading-relaxed text-ink-muted"
+                          >
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
                 </div>
               </div>
-            </Card>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

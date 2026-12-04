@@ -1,37 +1,39 @@
-import { Linkedin } from "lucide-react";
-import { contactMailto, linkedInUrl } from "@/lib/data/navigation";
+"use client";
+
+import { usePathname } from "next/navigation";
+import { getContent } from "@/lib/content";
+import { localeFromPathname } from "@/lib/locale";
+import { site } from "@/lib/site";
 
 export function Footer() {
+  const pathname = usePathname() || "/";
+  const locale = localeFromPathname(pathname);
+  const content = getContent(locale);
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="section-divider border-t border-border bg-card/30">
-      <div className="section-shell py-10">
-        <div className="text-center">
-          <p className="text-sm font-medium text-text-primary">
-            Mehdi HBOUT — IT Tech Lead & Automation Consultant
-          </p>
-          <p className="mt-2 font-mono text-xs text-text-secondary">
-            Workflow Automation · Camunda BPMN · Python · REST APIs ·
-            AI-assisted Automation
-          </p>
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            <a
-              href={linkedInUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 text-sm text-text-secondary transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              aria-label="LinkedIn profile"
-            >
-              <Linkedin className="h-4 w-4 text-primary" aria-hidden="true" />
-              LinkedIn
-            </a>
-            <a
-              href={contactMailto}
-              className="inline-flex min-h-11 items-center text-sm text-text-secondary transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              Contact
-            </a>
-          </div>
+    <footer className="border-t border-navy/10 bg-navy text-white">
+      <div className="section-shell flex flex-col gap-4 py-10 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="font-serif text-xl">{content.hero.name}</p>
+          <p className="mt-1 text-sm text-white/70">{content.footer.tagline}</p>
         </div>
+        <div className="flex flex-wrap gap-4 text-sm">
+          <a
+            href={site.linkedIn}
+            className="text-white/80 hover:text-gold focus-ring"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+          <a href={site.mailto} className="text-white/80 hover:text-gold focus-ring">
+            {site.email}
+          </a>
+        </div>
+      </div>
+      <div className="section-shell border-t border-white/10 py-4 text-xs text-white/50">
+        © {year} {content.hero.name}. {content.footer.rights}
       </div>
     </footer>
   );
